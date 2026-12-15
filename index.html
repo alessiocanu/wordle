@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8f2">
+  <title>Wordle · Indovina la parola</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="words-5.js" defer></script>
+  <script src="words-6.js" defer></script>
+  <script src="words-7.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <p class="eyebrow">Una parola. Sei possibilità.</p>
+      <h1>wordle<span>.</span></h1>
+      <p class="subtitle">Trova la parola italiana nascosta in 6 tentativi.</p>
+    </header>
+    <fieldset class="difficulty">
+      <legend>Scegli la difficoltà</legend>
+      <label><input type="radio" name="difficulty" value="5" checked><span>Facile <small>5 lettere</small></span></label>
+      <label><input type="radio" name="difficulty" value="6"><span>Media <small>6 lettere</small></span></label>
+      <label><input type="radio" name="difficulty" value="7"><span>Difficile <small>7 lettere</small></span></label>
+    </fieldset>
+    <section class="game" aria-label="Tabellone Wordle">
+      <div class="game-label"><span id="length-label">Parola di 5 lettere</span><span class="badge" id="attempts">6 tentativi</span></div>
+      <form id="guess-form" class="guess-form" autocomplete="off">
+        <div class="board-entry">
+          <div class="board" id="board" role="group" aria-label="Tentativi"></div>
+          <input id="guess-input" class="guess-input" type="text" inputmode="text" enterkeyhint="go" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" aria-label="Scrivi una parola di 5 lettere" aria-describedby="input-help">
+        </div>
+      </form>
+    </section>
+    <p class="message" id="message" role="status" aria-live="polite" aria-atomic="true"></p>
+    <button class="restart" id="restart" type="button">Nuova partita</button>
+    <div class="legend" aria-label="Significato dei colori">
+      <span class="legend-item"><span class="swatch correct" aria-hidden="true"></span>Posto giusto</span>
+      <span class="legend-item"><span class="swatch present" aria-hidden="true"></span>Posto sbagliato</span>
+      <span class="legend-item"><span class="swatch" aria-hidden="true"></span>Non presente</span>
+    </div>
+    <p class="hint" id="input-help">Scrivi con la tastiera del PC oppure tocca il tabellone per aprire quella del telefono. Il tentativo viene verificato automaticamente all'ultima lettera.<br>Il cambio di difficolt&agrave; avvia una nuova partita.</p>
+    <noscript>Attiva JavaScript per giocare a Wordle.</noscript>
+  </main>
+</body>
+</html>
